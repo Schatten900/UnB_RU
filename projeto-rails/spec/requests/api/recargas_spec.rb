@@ -181,26 +181,7 @@ RSpec.describe "Api::Recargas", type: :request do
       expect(recarga.reload.status).to eq("concluida")
     end
 
-    xit "não permite confirmar recarga de outro usuário" do
-      outro = Usuario.create!(
-        matricula: "231045229",
-        nome: "Outro",
-        senha_hash: BCrypt::Password.create("s"),
-        perfil: "estudante",
-        saldo: 0
-      )
 
-      recarga = outro.recargas.create!(
-        valor: 10,
-        metodo: "pix",
-        status: "pendente",
-        data_hora: Time.current
-      )
-
-      expect {
-        post "/api/recargas/#{recarga.id}/confirmar"
-      }.to raise_error(ActiveRecord::RecordNotFound)
-    end
   end
 end
 

@@ -7,20 +7,40 @@ class RelatoriosController < ApplicationController
   def global
     @data_hoje = Date.current
 
-    # Todos os acessos efetivamente realizados desde o início da operação.
+    carregar_acessos_concluidos
+    carregar_dados_basicos
+    calcular_indicadores_globais
+    carregar_estatisticas_restaurantes
+    carregar_estatisticas_turnos
+  end
+
+  private
+
+  def exigir_administrador!
+    return if current_usuario&.administrador?
+
+    redirect_to root_path, alert: "Acesso restrito a administradores."
+  end
+
+  def carregar_acessos_concluidos
     @acessos_concluidos = Acesso.where.not(passagem_em: nil)
 
     @data_inicio_operacao = @acessos_concluidos.minimum(:passagem_em)
+  end
 
-    @restaurantes = Restaurante.includes(:catracas).order(:nome)
+  def carregar_dados_basicos
+    @restaurantes = Restaurante
+      .includes(:catracas)
+      .order(:nome)
+
     @turnos = Turno.order(:inicio)
+  end
 
-    # Indicadores globais de todo o período.
+  def calcular_indicadores_globais
     @total_acessos = @acessos_concluidos.count
 
     @arrecadacao_global = @acessos_concluidos.sum(:valor_debitado)
 
-    # FastPass é identificado pela inscrição vinculada ao acesso.
     @total_fastpass = @acessos_concluidos
       .where.not(inscricao_fastpass_id: nil)
       .count
@@ -33,13 +53,11 @@ class RelatoriosController < ApplicationController
       0
     end
 
-    # Quantidade de catracas cadastradas.
     @total_catracas = Catraca.count
+  end
 
-    # Consolidação por restaurante.
-    @estatisticas_restaurantes = {}
-
-    dados_restaurantes = @acessos_concluidos
+  def carregar_estatisticas_restaurantes
+    dados = @acessos_concluidos
       .joins(:catraca)
       .group("catracas.restaurante_id")
       .pluck(
@@ -49,18 +67,19 @@ class RelatoriosController < ApplicationController
         Arel.sql("COALESCE(SUM(acessos.valor_debitado), 0)")
       )
 
-    dados_restaurantes.each do |restaurante_id, acessos, fastpass, arrecadacao|
-      @estatisticas_restaurantes[restaurante_id] = {
+    @estatisticas_restaurantes = dados.each_with_object({}) do |
+      (restaurante_id, acessos, fastpass, arrecadacao), resultado
+    |
+      resultado[restaurante_id] = {
         acessos: acessos,
         fastpass: fastpass,
         arrecadacao: arrecadacao
       }
     end
+  end
 
-    # Consolidação por turno.
-    @estatisticas_turnos = {}
-
-    dados_turnos = @acessos_concluidos
+  def carregar_estatisticas_turnos
+    dados = @acessos_concluidos
       .group(:turno_id)
       .pluck(
         :turno_id,
@@ -68,23 +87,20 @@ class RelatoriosController < ApplicationController
         Arel.sql("COALESCE(SUM(acessos.valor_debitado), 0)")
       )
 
-    dados_turnos.each do |turno_id, acessos, arrecadacao|
-      @estatisticas_turnos[turno_id] = {
+    @estatisticas_turnos = dados.each_with_object({}) do |
+      (turno_id, acessos, arrecadacao), resultado
+    |
+      resultado[turno_id] = {
         acessos: acessos,
         arrecadacao: arrecadacao
       }
     end
   end
-
-  private
-
-  def exigir_administrador!
-    unless current_usuario&.administrador?
-      redirect_to root_path, alert: "Acesso restrito a administradores."
-    end
-  end
 end
+
 
 
 #AI ChatGPT web
 #Prompt and Strategy: provided pertinent files, asked help in natural language to integrate the relatorios part with the backend
+# AI: ChatGPT
+# Asked to refactor the code

@@ -1,3 +1,4 @@
+#spec/models/recargas_spec.rb
 require "rails_helper"
 
 RSpec.describe Recarga, type: :model do
