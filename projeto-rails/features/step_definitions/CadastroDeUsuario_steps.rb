@@ -20,7 +20,7 @@ Given('eu navego até a página de cadastro e preencho o formulário de criaçã
   @form_data = { role: @user_role }
 end
 
-Given('euforneço um número de estudante inválido') do
+Given('eu forneço um número de estudante inválido') do
   @form_data[:student_id] = "albert" # Non-numeric / invalid format
 end
 
