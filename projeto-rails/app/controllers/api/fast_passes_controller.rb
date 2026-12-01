@@ -10,9 +10,7 @@ module Api
       inscricao = ::FastPasses::CriarInscricaoService.new(current_usuario,
         params[:time_frame_id], params[:restaurante_id], params[:catraca_id],
         sorteio_id: params[:sorteio_id]).call
-      render json: { mensagem: "Inscrição realizada. Aguarde o resultado do sorteio.",
-        inscricao: inscricao, time_frame: inscricao.time_frame,
-        restaurante: inscricao.catraca.restaurante, catraca: inscricao.catraca }, status: :created
+      render json: dados_inscricao(inscricao), status: :created
     rescue ArgumentError, ActiveRecord::RecordInvalid => erro
       render json: { erro: erro.message }, status: :unprocessable_content
     end
@@ -35,5 +33,13 @@ module Api
            ActiveRecord::RecordNotFound => e
       render json: { erro: e.message }, status: :unprocessable_entity
     end
+    private
+
+    def dados_inscricao(inscricao)
+      { mensagem: "Inscrição realizada. Aguarde o resultado do sorteio.",
+        inscricao: inscricao, time_frame: inscricao.time_frame,
+        restaurante: inscricao.catraca.restaurante, catraca: inscricao.catraca }
+    end
+
   end
 end
