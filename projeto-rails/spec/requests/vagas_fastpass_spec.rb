@@ -74,4 +74,34 @@ RSpec.describe 'Configuração de cotas FastPass', type: :request do
     expect(response).to redirect_to(login_path)
     expect(Sorteio.all.all? { |sorteio| sorteio.cotas.empty? }).to be(true)
   end
+
+  it 'executa o sorteio, agenda a notificação e redireciona para a grade' do
+    sorteio = Sorteio.create!(data: Date.current, status: 'aberto', cotas: {})
+    allow(FastPasses::RealizarSorteioService).to receive(:call).with(sorteio: sorteio).and_return(sorteio)
+    expect(NotificarFastPassJob).to receive(:perform_later).with(sorteio.id)
+
+    post admin_sortear_fastpass_path, params: { sorteio_id: sorteio.id, restaurante_id: restaurante.id }
+
+    expect(response).to redirect_to(admin_vagas_fastpass_path(data: sorteio.data,
+                                                               restaurante_id: restaurante.id))
+    expect(flash[:notice]).to include('Sorteio concluído')
+  end
+
+  it 'redireciona com alerta quando o sorteio falha' do
+    sorteio = Sorteio.create!(data: Date.current, status: 'aberto', cotas: {})
+    allow(FastPasses::RealizarSorteioService).to receive(:call).and_raise(ArgumentError, 'Cotas ausentes')
+
+    post admin_sortear_fastpass_path, params: { sorteio_id: sorteio.id, restaurante_id: restaurante.id }
+
+    expect(response).to redirect_to(admin_vagas_fastpass_path(data: sorteio.data,
+                                                               restaurante_id: restaurante.id))
+    expect(flash[:alert]).to eq('Cotas ausentes')
+    expect(NotificarFastPassJob).not_to receive(:perform_later)
+  end
+
+  it 'rejeita aplicação para restaurante inexistente' do
+    post admin_vagas_fastpass_path, params: dados.merge(restaurante_id: '999999')
+
+    expect(response).to have_http_status(:not_found)
+  end
 end
