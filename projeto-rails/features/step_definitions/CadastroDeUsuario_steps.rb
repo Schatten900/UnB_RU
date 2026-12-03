@@ -81,5 +81,3 @@ end
 #     When I click sign up
 #     Then a new account should be created
 #     And I should be logged in with my new account
-# AI: CHATGPT
-# PROMPT: Gave all step.rb and .features, asked to remove ambiguities on Cucumber

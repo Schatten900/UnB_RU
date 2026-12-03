@@ -47,5 +47,4 @@ Então('o arquivo não deve conter lançamentos') do
   expect(texto_pdf_aceitacao).to include('Nenhum lançamento encontrado')
   expect(texto_pdf_aceitacao).not_to include('Recarga de Saldo')
 end
-# AI: CHATGPT
-# PROMPT: Gave all step.rb and .features, asked to remove ambiguities on Cucumber
+

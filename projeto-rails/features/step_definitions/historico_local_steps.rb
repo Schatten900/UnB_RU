@@ -35,5 +35,4 @@ end
 Então('não devo visualizar o registro do aluno {string}') do |matricula|
   expect(page).not_to have_text(matricula)
 end
-# AI: CHATGPT
-# PROMPT: Gave all step.rb and .features, asked to remove ambiguities on Cucumber
+
