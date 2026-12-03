@@ -18,11 +18,11 @@ Given('eu navego até a página de cadastro e preencho o formulário de criaçã
   @form_data = { role: @user_role }
 end
 
-Given('euforneço um número de estudante inválido') do
+Given('que eu forneço um número de estudante inválido') do
   @form_data[:student_id] = 'albert' # Non-numeric / invalid format
 end
 
-Given('eu forneço um número de estudante válido') do
+Given('que eu forneço um número de estudante válido') do
   @form_data[:student_id] = '250011111'
 end
 
@@ -50,9 +50,7 @@ Então('uma nova conta não deve ser criada') do
   expect(@current_user).to be_nil
 end
 
-Então('eu devo ver uma mensagem de erro {string}') do |expected_message|
-  expect(@error_message).to eq(expected_message)
-end
+
 
 Então('uma nova conta deve ser criada') do
   expect(@account_created).to be(true)

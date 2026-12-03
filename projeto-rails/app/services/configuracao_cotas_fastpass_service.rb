@@ -3,14 +3,7 @@ class ConfiguracaoCotasFastpassService
     data = Date.iso8601(data.to_s)
     raise ArgumentError, 'Escolha uma data a partir de hoje.' if data < Date.current
 
-    total = inteiro(cota_diaria)
-    janelas = TimeFrame.order(:id).pluck(:id).map(&:to_s)
-    valores = cotas.to_h.stringify_keys.transform_values { |valor| inteiro(valor) }
-    if janelas.empty? || valores.keys.sort != janelas.sort
-      raise ArgumentError,
-            'Informe a cota de todas as janelas cadastradas.'
-    end
-    raise ArgumentError, 'A soma das cotas deve ser igual à cota diária.' unless valores.values.sum == total
+    valores = validar_valores(cota_diaria, cotas)
 
     Sorteio.transaction do
       sorteio = Sorteio.find_or_create_by!(data: data) { |novo| novo.status = 'aberto' }
@@ -31,4 +24,18 @@ class ConfiguracaoCotasFastpassService
     Integer(valor.to_s, 10)
   end
   private_class_method :inteiro
+
+  def self.validar_valores(cota_diaria, cotas)
+    total = inteiro(cota_diaria)
+    janelas = TimeFrame.order(:id).pluck(:id).map(&:to_s)
+    valores = cotas.to_h.stringify_keys.transform_values { |valor| inteiro(valor) }
+    if janelas.empty? || valores.keys.sort != janelas.sort
+      raise ArgumentError,
+            'Informe a cota de todas as janelas cadastradas.'
+    end
+    raise ArgumentError, 'A soma das cotas deve ser igual à cota diária.' unless valores.values.sum == total
+
+    valores
+  end
+  private_class_method :validar_valores
 end

@@ -45,8 +45,8 @@ end
 World(OperacaoRu, ActiveSupport::Testing::TimeHelpers, RSpec::Matchers)
 
 Before do |cenario|
-  arquivos = %w[local_access_history.feature restaurant_management.feature student_history_pdf.feature
-                fastpass_validation.feature]
+  arquivos = %w[entrance_validation.feature local_access_history.feature restaurant_management.feature
+                student_history_pdf.feature fastpass_validation.feature]
   if arquivos.include?(File.basename(cenario.location.file))
     @agora_aceitacao = Time.find_zone!('America/Sao_Paulo').local(2026, 5, 20, 12, 20)
     travel_to @agora_aceitacao

@@ -13,7 +13,7 @@ Contexto:
     E eu navego até a página de cadastro e preencho o formulário de criação de conta
 
   Cenário: Caminho Infeliz - Usuário usa um número de estudante inválido
-    Dado que euforneço um número de estudante inválido
+    Dado que eu forneço um número de estudante inválido
     Quando eu clico em cadastrar
     Então uma nova conta não deve ser criada
     E eu devo ver uma mensagem de erro "Você deve fornecer um número de estudante válido"

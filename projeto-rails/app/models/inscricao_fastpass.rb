@@ -33,13 +33,18 @@ class InscricaoFastpass < ApplicationRecord
   def inscricao_unica_por_turno
     return if usuario.nil? || sorteio.nil? || time_frame.nil?
 
-    existentes = self.class.joins(:time_frame)
-                     .where(usuario_matricula: usuario_matricula, sorteio_id: sorteio_id)
-                     .where(time_frames: { turno_id: time_frame.turno_id })
-    existentes = existentes.where.not(id: id) if persisted?
+    existentes = inscricoes_do_turno
 
     return unless existentes.exists?
 
     errors.add(:time_frame, 'só permite uma inscrição por turno de refeição no mesmo sorteio')
+  end
+
+  def inscricoes_do_turno
+    existentes = self.class.joins(:time_frame)
+                     .where(usuario_matricula: usuario_matricula, sorteio_id: sorteio_id)
+                     .where(time_frames: { turno_id: time_frame.turno_id })
+    existentes = existentes.where.not(id: id) if persisted?
+    existentes
   end
 end
