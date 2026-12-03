@@ -148,6 +148,7 @@ RSpec.describe 'Extrato e histórico de refeições', type: :request do
     expect(response).to have_http_status(:ok)
     expect(response.media_type).to eq('application/pdf')
     expect(response.body).to start_with('%PDF-')
+    expect(response.headers['Content-Disposition']).to include('attachment')
   end
 
   it 'informa filtros inválidos e permite voltar ao extrato' do
@@ -179,6 +180,38 @@ RSpec.describe 'Extrato e histórico de refeições', type: :request do
     expect(response).to have_http_status(:ok)
     expect(response.media_type).to eq('application/pdf')
     expect(response.body).to start_with('%PDF-')
+    expect(response.headers['Content-Disposition']).to include('comprovante_refeicao')
+  end
+
+  it 'usa cinco itens quando a quantidade por página é inválida' do
+    6.times { |indice| acesso(instante: Time.current - indice.minutes) }
+
+    get student_extrato_refeicoes_path, params: { por_pagina: 7, pagina: 2 }
+
+    expect(response).to have_http_status(:ok)
+    expect(documento.css('.statement-table tbody tr').size).to eq(1)
+  end
+
+  it 'normaliza página menor que um' do
+    acesso
+
+    get student_extrato_refeicoes_path, params: { pagina: 0 }
+
+    expect(response).to have_http_status(:ok)
+    expect(documento.css('.statement-table tbody tr').size).to eq(1)
+  end
+
+  it 'retorna 404 para tipo de recibo inválido' do
+    get student_recibo_extrato_refeicoes_path(tipo: 'invalido', id: 1)
+
+    expect(response).to have_http_status(:not_found)
+  end
+
+  it 'retorna 400 ao exportar com filtro inválido' do
+    get student_exportar_extrato_refeicoes_path, params: { metodo: 'boleto' }
+
+    expect(response).to have_http_status(:bad_request)
+    expect(response.body).to include('Filtro inválido')
   end
 
   it 'não disponibiliza comprovantes de outra pessoa ou de operações não concluídas' do

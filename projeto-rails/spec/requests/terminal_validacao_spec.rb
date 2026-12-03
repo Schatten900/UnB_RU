@@ -144,6 +144,20 @@ RSpec.describe 'Terminal de validação', type: :request do
       expect(resposta['erro']).to include('Informe a matrícula')
     end
 
+    it 'rejeita liberação sem matrícula' do
+      post operator_liberar_passagem_path, params: {}, as: :json
+
+      expect(response).to have_http_status(:unprocessable_content)
+      expect(resposta['erro']).to eq('Matrícula do estudante não informada.')
+    end
+
+    it 'rejeita liberação para matrícula inexistente' do
+      post operator_liberar_passagem_path, params: { usuario_matricula: '000000000' }, as: :json
+
+      expect(response).to have_http_status(:not_found)
+      expect(resposta['erro']).to eq('Estudante não encontrado.')
+    end
+
     it 'retorna erro quando a matrícula não é encontrada' do
       expect do
         simular('processar_leitura', 'normal', matricula: '000000000')
