@@ -1,5 +1,6 @@
 # language: pt
 
+@fastpass_registration
 Funcionalidade: Inscrição Única no FastPass
     Como estudante,
     Eu quero me inscrever no sorteio gratuito do FastPass escolhendo apenas um time-frame por turno de refeição,
