@@ -43,7 +43,7 @@ RSpec.describe 'Relatório global de operações', type: :request do
     jantar = Turno.create!(nome: 'Jantar', inicio: '17:00', fim: '20:00', preco: 7.5)
     janela = almoco.time_frames.create!(inicio: '12:00', fim: '12:15')
     inscricao = InscricaoFastpass.create!(usuario: estudante, catraca: catraca_darcy, time_frame: janela,
-                                         sorteio: Sorteio.create!(data: Date.current, status: 'concluido'), resultado: 'ganhou')
+                                          sorteio: Sorteio.create!(data: Date.current, status: 'concluido'), resultado: 'ganhou')
     Acesso.create!(usuario: estudante, turno: almoco, catraca: catraca_darcy,
                    inscricao_fastpass: inscricao, data_hora: Time.current, passagem_em: Time.current,
                    status: 'liberado', valor_debitado: 4.5)
@@ -65,7 +65,7 @@ RSpec.describe 'Relatório global de operações', type: :request do
     )
     linhas = pagina.css('tbody tr').map { |linha| linha.css('td').map { |celula| texto(celula) } }
     expect(linhas).to include(['RU Darcy Campus Darcy Ribeiro', '1', '1', '0', 'R$ 4,50'],
-                             ['RU Gama Campus Darcy Ribeiro', '1', '0', '1', 'R$ 7,50'])
+                              ['RU Gama Campus Darcy Ribeiro', '1', '0', '1', 'R$ 7,50'])
     expect(texto(pagina)).to include('Ticket médio por refeição: R$ 6,00')
   end
 end

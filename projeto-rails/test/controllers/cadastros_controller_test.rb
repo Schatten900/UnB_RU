@@ -1,4 +1,3 @@
-
 require 'test_helper'
 
 class Api::CadastrosControllerTest < ActionController::TestCase
@@ -119,7 +118,7 @@ class Api::CadastrosControllerTest < ActionController::TestCase
   test 'não instancia usuário quando a matrícula é inválida' do
     Usuario.stub(
       :new,
-      ->(*_args, **_kwargs) {
+      lambda { |*_args, **_kwargs|
         flunk 'Usuario.new não deveria ser chamado com matrícula inválida'
       }
     ) do
@@ -236,4 +235,4 @@ class Api::CadastrosControllerTest < ActionController::TestCase
   end
 end
 
-#AI: GPT web #Prompt: Agora, baseado no contexto provido, faça o teste do CadastrosController
+# AI: GPT web #Prompt: Agora, baseado no contexto provido, faça o teste do CadastrosController

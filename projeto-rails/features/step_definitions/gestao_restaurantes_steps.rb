@@ -86,3 +86,5 @@ end
 Então('o restaurante não deve ser cadastrado') do
   expect(Restaurante.exists?(nome: 'RU não autorizado')).to be(false)
 end
+# AI: CHATGPT
+# PROMPT: Gave all step.rb and .features, asked to remove ambiguities on Cucumber

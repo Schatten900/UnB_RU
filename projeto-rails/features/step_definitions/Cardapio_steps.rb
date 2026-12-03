@@ -58,3 +58,5 @@ end
 Entao('o sistema deve informa que o cardapio não esta disponivel') do
   expect(page).to have_text('Não há cardápio disponível agora')
 end
+# AI: CHATGPT
+# PROMPT: Gave all step.rb and .features, asked to remove ambiguities on Cucumber

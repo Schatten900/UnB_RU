@@ -50,8 +50,6 @@ Então('uma nova conta não deve ser criada') do
   expect(@current_user).to be_nil
 end
 
-
-
 Então('uma nova conta deve ser criada') do
   expect(@account_created).to be(true)
   expect(@current_user).not_to be_nil
@@ -83,3 +81,5 @@ end
 #     When I click sign up
 #     Then a new account should be created
 #     And I should be logged in with my new account
+# AI: CHATGPT
+# PROMPT: Gave all step.rb and .features, asked to remove ambiguities on Cucumber

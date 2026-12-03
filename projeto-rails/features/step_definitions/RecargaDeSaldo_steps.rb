@@ -64,10 +64,6 @@ Então('uma nova transação não deve ser criada') do
   expect(@transaction_created).to be(false)
 end
 
-Então('eu devo ver uma mensagem de erro {string}') do |expected_message|
-  expect(@error_message).to eq(expected_message)
-end
-
 # #language: en
 # Feature: Add account credit via PIX or credit card
 #   As a student
@@ -91,3 +87,5 @@ end
 #     And I submit the form
 #     Then a new transaction should not be created
 #     And I should see an error message "Please enter a valid credit amount"
+# AI: CHATGPT
+# PROMPT: Gave all step.rb and .features, asked to remove ambiguities on Cucumber
