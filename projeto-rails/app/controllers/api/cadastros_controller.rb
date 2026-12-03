@@ -20,23 +20,29 @@ module Api
       )
 
       if usuario.save
-        reset_session
-        session[:usuario_matricula] = usuario.matricula
-
-        render json: {
-          mensagem: 'Conta criada com sucesso',
-          usuario: {
-            matricula: usuario.matricula,
-            nome: usuario.nome,
-            perfil: usuario.perfil,
-            saldo: usuario.saldo
-          }
-        }, status: :created
+        responder_cadastro(usuario)
       else
         render json: {
           erros: usuario.errors.full_messages
         }, status: :unprocessable_content
       end
+    end
+
+    private
+
+    def responder_cadastro(usuario)
+      reset_session
+      session[:usuario_matricula] = usuario.matricula
+
+      render json: {
+        mensagem: 'Conta criada com sucesso',
+        usuario: {
+          matricula: usuario.matricula,
+          nome: usuario.nome,
+          perfil: usuario.perfil,
+          saldo: usuario.saldo
+        }
+      }, status: :created
     end
   end
 end
