@@ -151,6 +151,33 @@ RSpec.describe 'Terminal de validação', type: :request do
       expect(resposta['erro']).to eq('Matrícula do estudante não informada.')
     end
 
+    it 'libera o FastPass pelo terminal com débito único e atualização do faturamento' do
+      catraca.update!(modo_acesso: 'fastpass')
+      InscricaoFastpass.find_by!(usuario: estudante).update!(catraca: catraca)
+
+      post operator_liberar_passagem_path, params: { usuario_matricula: estudante.matricula }, as: :json
+
+      expect(response).to have_http_status(:ok)
+      expect(resposta).to include('sucesso' => true,
+                                 'mensagem' => 'Catraca liberada! Passagem confirmada entre 12:15 e 12:30.')
+      expect(resposta['valor_debitado'].to_d).to eq(4.5.to_d)
+      expect(resposta['saldo_atual'].to_d).to eq(25.5.to_d)
+      expect(Acesso.last).to have_attributes(status: 'liberado', passagem_em: Time.current)
+      expect(estudante.reload.saldo).to eq(25.5.to_d)
+      expect(restaurante.reload.faturamento).to eq(4.5.to_d)
+
+      expect do
+        post operator_liberar_passagem_path, params: { usuario_matricula: estudante.matricula }, as: :json
+      end.to change(Acesso, :count).by(1)
+
+      expect(response).to have_http_status(:unprocessable_content)
+      expect(resposta['sucesso']).to be(false)
+      expect(Acesso.last).to have_attributes(status: 'bloqueado', passagem_em: nil, valor_debitado: 0)
+      expect(Acesso.where.not(passagem_em: nil).count).to eq(1)
+      expect(estudante.reload.saldo).to eq(25.5.to_d)
+      expect(restaurante.reload.faturamento).to eq(4.5.to_d)
+    end
+
     it 'rejeita liberação para matrícula inexistente' do
       post operator_liberar_passagem_path, params: { usuario_matricula: '000000000' }, as: :json
 
