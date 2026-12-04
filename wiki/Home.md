@@ -5,16 +5,16 @@
 | Campo | Informação |
 |---|---|
 | Projeto | UnB RU |
-| Sprint entregue | Sprint 2 |
+| Sprint entregue | Sprint 3 |
 
 ## 2. Integrantes
 
 | Nome | Matrícula | Papel |
 |---|---|---|
 | Arthur Menezes Botelho | 231003362 | Desenvolvedor |
-| Bruno Henrique Duarte | 221022239 | Scrum Master |
-| Carlos Cauã Rocha | 231034304 | Product Owner     |
-| Vitor Carlos Fernandes | 190142332 | Desenvolvedor |
+| Bruno Henrique Duarte | 221022239 | Product Owner |
+| Carlos Cauã Rocha | 231034304 | Desenvolvedor     |
+| Vitor Carlos Fernandes | 190142332 | Scrum Master |
 
 ## 3. Divisão das Issues
 
