@@ -27,7 +27,7 @@
 # Is my Gherkin correct? 
 # AI RES:
 # Your Gherkin is mostly correct in structure and logic, but it contains syntax errors and standard Gherkin formatting issues that will prevent Cucumber from parsing and executing it properly.
-# language: en
+# #language: en
 
 #language: pt
 Funcionalidade: Exportar Relatório de Operações Globais
