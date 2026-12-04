@@ -47,3 +47,4 @@ Então('o arquivo não deve conter lançamentos') do
   expect(texto_pdf_aceitacao).to include('Nenhum lançamento encontrado')
   expect(texto_pdf_aceitacao).not_to include('Recarga de Saldo')
 end
+

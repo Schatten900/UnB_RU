@@ -50,8 +50,6 @@ Então('uma nova conta não deve ser criada') do
   expect(@current_user).to be_nil
 end
 
-
-
 Então('uma nova conta deve ser criada') do
   expect(@account_created).to be(true)
   expect(@current_user).not_to be_nil

@@ -64,3 +64,4 @@ end
 Entao('deverá informar que o serviço está indisponivel') do
   expect(@resposta_login).to include('O serviço está indisponivel no momento')
 end
+

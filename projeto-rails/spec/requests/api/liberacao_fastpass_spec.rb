@@ -11,7 +11,7 @@ RSpec.describe 'API de liberação FastPass', type: :request do
   let(:janela) { turno.time_frames.create!(inicio: '12:00', fim: '12:15') }
   let!(:inscricao) do
     InscricaoFastpass.create!(usuario: estudante, catraca: catraca, time_frame: janela,
-                             sorteio: Sorteio.create!(data: agora.to_date, status: 'concluido'), resultado: 'ganhou')
+                              sorteio: Sorteio.create!(data: agora.to_date, status: 'concluido'), resultado: 'ganhou')
   end
 
   around { |exemplo| travel_to(agora) { exemplo.run } }
@@ -33,8 +33,8 @@ RSpec.describe 'API de liberação FastPass', type: :request do
       'mensagem' => 'Catraca liberada! Passagem confirmada para o horário entre 12:00 e 12:15.'
     )
     expect(Acesso.last).to have_attributes(usuario_matricula: estudante.matricula,
-                                         inscricao_fastpass_id: inscricao.id,
-                                         status: 'liberado', passagem_em: agora, valor_debitado: 4.5.to_d)
+                                           inscricao_fastpass_id: inscricao.id,
+                                           status: 'liberado', passagem_em: agora, valor_debitado: 4.5.to_d)
     expect(estudante.reload.saldo).to eq(15.5.to_d)
     expect(restaurante.reload.faturamento).to eq(4.5.to_d)
 

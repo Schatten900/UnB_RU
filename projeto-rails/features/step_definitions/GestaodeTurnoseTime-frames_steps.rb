@@ -55,12 +55,6 @@
 
 # features/step_definitions/shift_time_steps.rb
 
-Dado('que estou autenticado como funcionário {string}') do |staff_id|
-  @staff_id = staff_id
-  # Default setup; role will be updated by the next step if specified
-  @current_user = { id: staff_id, role: :staff }
-end
-
 Dado('eu navego para a página de gerenciamento de funcionários') do
   @page = :staff_management
 end
@@ -73,26 +67,8 @@ Dado('que minha conta de funcionário é de administrador') do
   @current_user[:role] = :administrator # Administrator
 end
 
-Quando('eu clico em {string}') do |button_text|
-  if button_text == 'Configurar Horário de Turno'
-    # Check permissions based on role (using == instead of =)
-    if @current_user[:role] == :administrator
-      @page = :shift_time_configurations
-      @error_message = nil
-      @configurations_modifiable = true
-    else
-      @error_message = 'Você não tem permissões para esta funcionalidade'
-      @configurations_modifiable = false
-    end
-  end
-end
-
 Então('a página de configuração de turno não deve ser renderizada') do
   expect(@page).not_to be(:shift_time_configurations)
-end
-
-Então('eu devo ver uma mensagem de erro {string}') do |expected_message|
-  expect(@error_message).to eq(expected_message)
 end
 
 Então('a página de configuração de turno deve ser renderizada com todas as informações sobre os horários de turno e os intervalos configuráveis') do
@@ -127,3 +103,5 @@ end
 #     When I click "Configure Shift Time"
 #     Then the shift configuration page should render with all information on shift times and configurable time frames
 #     And I should be able to modify the configurations
+# AI: CHATGPT
+# PROMPT: Gave all step.rb and .features, asked to remove ambiguities on Cucumber

@@ -159,7 +159,7 @@ RSpec.describe 'Terminal de validação', type: :request do
 
       expect(response).to have_http_status(:ok)
       expect(resposta).to include('sucesso' => true,
-                                 'mensagem' => 'Catraca liberada! Passagem confirmada entre 12:15 e 12:30.')
+                                  'mensagem' => 'Catraca liberada! Passagem confirmada entre 12:15 e 12:30.')
       expect(resposta['valor_debitado'].to_d).to eq(4.5.to_d)
       expect(resposta['saldo_atual'].to_d).to eq(25.5.to_d)
       expect(Acesso.last).to have_attributes(status: 'liberado', passagem_em: Time.current)

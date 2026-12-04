@@ -87,3 +87,5 @@ end
 Entao('não permitir a configuração do restaurante') do
   expect(page).to have_text('Nenhuma alteração foi salva')
 end
+# AI: CHATGPT
+# PROMPT: Gave all step.rb and .features, asked to remove ambiguities on Cucumber

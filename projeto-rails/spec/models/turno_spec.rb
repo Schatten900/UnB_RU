@@ -37,10 +37,11 @@ RSpec.describe Turno, type: :model do
     end
 
     # Teste fora da suíte de testes por enquanto, definir com o time se é um comportamento que se quer manter ou descartar.
-    xit 'rejeita fim anterior ao início' do
-      turno = Turno.new(atributos(inicio: '14:00', fim: '11:00'))
-      expect(turno).not_to be_valid
-    end
+    #xit 'rejeita fim anterior ao início' do
+    #  turno = Turno.new(atributos(inicio: '14:00', fim: '11:00'))
+     # expect(turno).not_to be_valid
+    #end
+    #REMOVED DEPRECATED
   end
 
   describe 'associações' do

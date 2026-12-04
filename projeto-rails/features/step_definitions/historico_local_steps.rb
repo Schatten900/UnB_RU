@@ -35,3 +35,4 @@ end
 Então('não devo visualizar o registro do aluno {string}') do |matricula|
   expect(page).not_to have_text(matricula)
 end
+

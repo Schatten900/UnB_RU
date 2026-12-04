@@ -18,14 +18,16 @@ Dado('que existem os seguintes time-frames disponíveis nesse sorteio:') do |tab
     inicio, fim = linha['time-frame'].split('-')
     frame = TimeFrame.create!(turno: turno, inicio: inicio, fim: fim)
     @sorteio_registro.cotas = @sorteio_registro.cotas.merge(@restaurante_registro.id.to_s => {
-      frame.id.to_s => 10
-    })
+                                                              frame.id.to_s => 10
+                                                            })
     @sorteio_registro.save!
     [linha['turno'], linha['time-frame'], frame]
   end
   @sorteio_registro.update!(cotas: {
-    @restaurante_registro.id.to_s => @frames_registro.each_with_object({}) { |(_, _, frame), cotas| cotas[frame.id.to_s] = 10 }
-  })
+                              @restaurante_registro.id.to_s => @frames_registro.each_with_object({}) do |(_, _, frame), cotas|
+                                cotas[frame.id.to_s] = 10
+                              end
+                            })
 end
 
 Dado('não estou inscrito no turno {string} desse sorteio') { |turno| expect(inscricoes_registro(turno)).to be_empty }
@@ -36,7 +38,9 @@ end
 
 Dado('meu saldo é R$ 0') { @usuario_aceitacao.update!(saldo: 0) }
 
-Quando('escolho o time-frame {string} do turno {string}') { |horario, turno| @frame_selecionado = frame_registro(turno, horario) }
+Quando('escolho o time-frame {string} do turno {string}') do |horario, turno|
+  @frame_selecionado = frame_registro(turno, horario)
+end
 
 Quando('confirmo minha inscrição') { confirmar_inscricao_registro }
 
@@ -50,12 +54,14 @@ end
 
 Então('devo ver a confirmação da minha inscrição nesse time-frame') do
   raise @erro_registro if @inscricao_registro.nil? && @erro_registro
+
   expect(@inscricao_registro.time_frame).to eq(@frame_selecionado)
 end
 
 Então('devo ver as seguintes inscrições nesse sorteio:') do |tabela|
   esperadas = tabela.hashes.map { |linha| frame_registro(linha['turno'], linha['time-frame']) }
-  expect(InscricaoFastpass.where(usuario: @usuario_aceitacao, sorteio: @sorteio_registro).pluck(:time_frame_id)).to match_array(esperadas.map(&:id))
+  expect(InscricaoFastpass.where(usuario: @usuario_aceitacao,
+                                 sorteio: @sorteio_registro).pluck(:time_frame_id)).to match_array(esperadas.map(&:id))
 end
 
 Então('devo ser informado de que só posso escolher um time-frame por turno de refeição') do
@@ -66,16 +72,21 @@ Então('devo continuar inscrito somente no time-frame {string} do turno {string}
   expect(inscricoes_registro(turno).pluck(:time_frame_id)).to eq([frame_registro(turno, horario).id])
 end
 
-Então('devo ser informado de que preciso escolher um time-frame') { expect(@erro_registro).to include('precisa ser escolhido') }
+Então('devo ser informado de que preciso escolher um time-frame') do
+  expect(@erro_registro).to include('precisa ser escolhido')
+end
 
-Então('não devo ter uma inscrição confirmada nesse turno') { expect(inscricoes_registro(@turno_selecionado)).to be_empty }
+Então('não devo ter uma inscrição confirmada nesse turno') do
+  expect(inscricoes_registro(@turno_selecionado)).to be_empty
+end
 
 def frame_registro(turno, horario)
   @frames_registro.find { |nome, janela, _| nome == turno && janela == horario }.last
 end
 
 def inscricoes_registro(turno)
-  InscricaoFastpass.joins(:time_frame).where(usuario: @usuario_aceitacao, sorteio: @sorteio_registro, time_frames: { turno: Turno.find_by!(nome: turno) })
+  InscricaoFastpass.joins(:time_frame).where(usuario: @usuario_aceitacao, sorteio: @sorteio_registro,
+                                             time_frames: { turno: Turno.find_by!(nome: turno) })
 end
 
 def criar_inscricao_registro(turno, horario)
@@ -90,3 +101,5 @@ def confirmar_inscricao_registro
 rescue ArgumentError, ActiveRecord::RecordInvalid => e
   @erro_registro = e.message
 end
+# AI: CHATGPT
+# PROMPT: Gave all step.rb and .features, asked to remove ambiguities on Cucumber

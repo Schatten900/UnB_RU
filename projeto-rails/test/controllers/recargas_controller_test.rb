@@ -1,4 +1,3 @@
-
 require 'test_helper'
 
 class Api::RecargasControllerTest < ActionController::TestCase
@@ -299,5 +298,5 @@ class Api::RecargasControllerTest < ActionController::TestCase
   end
 end
 
-#AI: GPT WEB
-#Prompt: Provided context for the project, asked to generate tests based on the context
+# AI: GPT WEB
+# Prompt: Provided context for the project, asked to generate tests based on the context
